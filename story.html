@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+  <script>
+    function switchStories(){
+        const stories = document.querySelectorAll('.story');
+        stories.forEach(story => {
+            story.classList.toggle('active');
+        });
+    }
+  </script>
+    </section>
+
+    <header>
+    <section class="stories">
+    <div class="story">
+    </div>
+    <div class="story">
+        <h1>Stories</h1>
+        <nav>
+            <a href="index.html">Нүүр</a>
+            <a href="songs.html">Дуу</a>
+            <a href="story.html">Түүх</a>
+            <a href="about.html">Тухай</a>
+            <a href="contact.html">Холбоо Барих</a>
+        
+        </nav>
+    </header>
+
+    <section class="container">
+        <div class="card">
+            <h3>Түүх 1</h3>
+            <p>Анх сургууль дээр танилцаж байсан</p>
+            <button id = story1>Play</button>
+        </div>
+        <script>
+            const story1 = document.getElementById('story1');
+           story1.addEventListener('click', switchStories);
+
+        </script>
+        <div class="card">
+                <h4>Түүх2</h4>
+            <p>Парк дээр танилцаж байсан</p>
+    
+        </div>
+        <div class="card">
+                <h4>Түүх 3</h4>
+            <p>Кафе дээр танилцаж байсан</p>
+      >
+        </div>
+        <div class="card">
+                <h4>Түүх 4</h4>
+            <p>Гудамж дээр танилцаж байсан</p>
+   
+        </div>
+        </div>
+    </section>
+</body>
+<footer>
+  <p>Copyright © 2026 Song and Story</p>
+</footer>
+</html>

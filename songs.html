@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Song Player</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right,#0F172a,#020617);
+            color:white;
+        }
+
+        header{
+            background:#0F172a;
+            padding:20px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin:10px;
+            transition:0.3s;
+        }
+
+        nav a:hover{
+            color:cyan;
+        }
+
+        .container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+            padding:30px;
+        }
+
+        .card{
+            background:#222;
+            padding:20px;
+            border-radius:15px;
+            text-align:center;
+            box-shadow:0 0 10px rgba(0,0,0,0.5);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+        }
+
+        button{
+            padding:10px 20px;
+            border:none;
+            border-radius:10px;
+            background:cyan;
+            color:black;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:white;
+        }
+
+        footer{
+            text-align:center;
+            padding:20px;
+            background:#1e1e1e;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎵 Дуунууд</h1>
+
+    <nav>
+        <a href="index.html">Нүүр</a>
+        <a href="songs.html">Дуу</a>
+        <a href="story.html">Түүх</a>
+        <a href="about.html">Тухай</a>
+        <a href="contact.html">Холбоо Барих</a>
+    </nav>
+</header>
+
+<section class="container">
+
+    <div class="card">
+        <h2>Song 1</h2>
+        <button onclick="playMusic('c:\\Users\\Acer\\Downloads\\2 minutes with God _ Inner peace _ Piano prayer music [Dwsn1hroMAI].mp3')">
+            ▶ Play
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>Song 2</h2>
+        <button onclick="playMusic('c:\\Users\\Acer\\Downloads\\2 Minutes Worship Piano Instrumental- Goodness Of God Bethel.mp3')">
+            ▶ Play
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>Song 3</h2>
+        <button onclick="playMusic('c:\\Users\\Acer\\Downloads\\2 Minutes Worship Piano Instrumental- As We Worship [EpBfkt2wanA] (1).mp3')">
+            ▶ Play
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>Song 4</h2>
+        <button onclick="playMusic('c:\\Users\\Acer\\Downloads\\Amazing Grace (Cover by Lia) _ A Melody for Those Who Have Lost Their Way 🕊️ [Dg-kfKgxIb8].mp3 ')">
+            ▶ Play
+        </button>
+    </div>
+
+</section>
+
+<footer>
+    <p>Copyright © 2026 Song and Story</p>
+</footer>
+
+<script>
+    let currentAudio;
+
+    function playMusic(song){
+
+        if(currentAudio){
+            currentAudio.pause();
+        }
+
+        currentAudio = new Audio(song);
+        currentAudio.play();
+    }
+const input = document.querySelector('input[type="file"]');
+input.onchange = (e) => {
+  const file = e.target.files[0];
+  const url = URL.createObjectURL(file); 
+  document.querySelector('audio').src = url;
+};
+</script>
+
+</body>
+</html>
